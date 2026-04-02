@@ -14,19 +14,19 @@ public class CurrentUserService : ICurrentUserService
     private ClaimsPrincipal? User => _httpContextAccessor.HttpContext?.User;
 
     public string UserId =>
-        User?.FindFirstValue(ClaimTypes.NameIdentifier)
-        ?? User?.FindFirstValue("sub")
+        User?.FindFirst(ClaimTypes.NameIdentifier)?.Value
+        ?? User?.FindFirst("sub")?.Value
         ?? string.Empty;
 
     public string UserName =>
-        User?.FindFirstValue(ClaimTypes.Name)
-        ?? User?.FindFirstValue("name")
-        ?? User?.FindFirstValue(ClaimTypes.Email)
+        User?.FindFirst(ClaimTypes.Name)?.Value
+        ?? User?.FindFirst("name")?.Value
+        ?? User?.FindFirst(ClaimTypes.Email)?.Value
         ?? string.Empty;
 
     public string UserEmail =>
-        User?.FindFirstValue(ClaimTypes.Email)
-        ?? User?.FindFirstValue("email")
+        User?.FindFirst(ClaimTypes.Email)?.Value
+        ?? User?.FindFirst("email")?.Value
         ?? string.Empty;
 
     public string? IpAddress =>
